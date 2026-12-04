@@ -21,6 +21,17 @@ export default function HomePage() {
           <source src="/hero.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
+        <div className="absolute right-4 top-4 z-20 flex flex-col gap-3 lg:hidden">
+          <Link href="/shop" aria-label="Search" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#C9A227] bg-white/95 shadow-lg transition-all duration-200 active:scale-90">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="1.5"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+          </Link>
+          <Link href="/wishlist" aria-label="Wishlist" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#C9A227] bg-white/95 shadow-lg transition-all duration-200 active:scale-90">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="1.5"><path d="M12 21s-7.5-4.9-9.7-9.2C.7 8.6 2.6 5 6 5c2 0 3.4 1.1 4.2 2.3L12 9l1.8-1.7C14.6 6.1 16 5 18 5c3.4 0 5.3 3.6 3.7 6.8C19.5 16.1 12 21 12 21z" /></svg>
+          </Link>
+          <Link href="/cart" aria-label="Cart" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#C9A227] bg-white/95 shadow-lg transition-all duration-200 active:scale-90">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="1.5"><path d="M6 7h12l1 13H5L6 7z" /><path d="M9 7a3 3 0 016 0" /></svg>
+          </Link>
+        </div>
         <div className="relative flex flex-col items-start justify-center px-6 py-16 text-left sm:absolute sm:inset-0 sm:px-12">
           <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.3em] text-[#E8C874] sm:text-xs">RIZORA LUXURY WALL DECOR <span className="h-px w-12 bg-[#E8C874]" /></p>
           <h1 className="mt-4 font-serif text-4xl leading-tight text-white sm:text-6xl">An Artful Touch<br />to Everyday <span className="italic text-[#E8C874]">Living.</span></h1>
