@@ -3,22 +3,23 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CartProvider } from "@/lib/cart-context";
+import { WishlistProvider } from "@/lib/wishlist-context";
 
 export const metadata: Metadata = {
   title: "Rizora - Wall and Home Decor",
-  description: "Rizora - Wall and Home Decor, Bengaluru. Elegant wall art, mirrors, and home decor.",
+  description: "Hand-finished resin canvas and wall clocks that bring timeless beauty to your space.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex min-h-full flex-col overflow-x-hidden">
+      <body className="min-h-screen w-full bg-cream text-charcoal">
         <CartProvider>
-          <div className="min-h-screen w-full overflow-x-hidden bg-cream">
+          <WishlistProvider>
             <Navbar />
-            <main className="flex-1 w-full overflow-x-hidden">{children}</main>
+            {children}
             <Footer />
-          </div>
+          </WishlistProvider>
         </CartProvider>
       </body>
     </html>

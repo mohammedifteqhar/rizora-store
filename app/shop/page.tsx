@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { products } from "@/lib/products";
 import AddToCart from "@/components/AddToCart";
+import WishlistButton from "@/components/WishlistButton";
 
 const categories = ["All", "Canvas", "Clocks", "Best Selling"];
 // Starting Best Selling picks only, owner to confirm. Change these 3 ids if the owner says different best sellers.
@@ -57,10 +58,13 @@ function ShopPageContent() {
 
       <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
         {sorted.map((product) => (
-          <div key={product.id} className="group flex h-full flex-col rounded-3xl bg-white p-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg hover:shadow-gold/20 sm:p-4">
-            <Link href={`/shop/${product.id}`}>
-              <img src={product.image} alt={product.name} className="h-40 w-full rounded-2xl object-cover transition-transform duration-300 group-hover:scale-105 sm:h-48" />
-            </Link>
+          <div key={product.id} className="group flex h-full flex-col overflow-hidden rounded-3xl border-2 border-[#C9A227]/60 bg-white p-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20 sm:p-4">
+            <div className="relative">
+              <Link href={`/shop/${product.id}`}>
+                <img src={product.image} alt={product.name} className="h-40 w-full rounded-2xl object-contain bg-[#FBF3EA] transition-transform duration-300 group-hover:scale-105 sm:h-48" />
+              </Link>
+              <WishlistButton product={product} />
+            </div>
             <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-gold">{product.category}</p>
             <Link href={`/shop/${product.id}`}>
               <h3 className="mt-1 min-h-[3rem] text-sm font-bold uppercase leading-snug sm:min-h-[3.5rem] sm:text-base">{product.name}</h3>
