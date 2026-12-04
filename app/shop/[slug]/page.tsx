@@ -1,15 +1,15 @@
-"use client";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { use } from "react";
 import { products } from "@/lib/products";
 import AddToCart from "@/components/AddToCart";
 import WishlistButton from "@/components/WishlistButton";
 
-export const dynamic = "force-dynamic";
+export async function generateStaticParams() {
+  return products.map((product) => ({ slug: product.id }));
+}
 
-export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = use(params);
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const product = products.find((item) => item.id === slug);
   if (!product) notFound();
 
