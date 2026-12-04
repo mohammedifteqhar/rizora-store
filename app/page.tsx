@@ -16,12 +16,12 @@ export default function HomePage() {
 
   return (
     <main className="w-full overflow-x-hidden bg-cream text-charcoal">
-      <section className="relative h-[55vh] overflow-hidden border-b-4 border-[#C9A227] sm:h-[70vh]">
-        <video ref={videoRef} autoPlay muted loop playsInline preload="auto" className="h-full w-full object-cover">
+      <section className="relative overflow-hidden border-b-4 border-[#C9A227] bg-black sm:min-h-[70vh]">
+        <video ref={videoRef} autoPlay muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover">
           <source src="/hero.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
-        <div className="absolute inset-0 flex flex-col items-start justify-center px-6 text-left sm:px-12">
+        <div className="relative flex flex-col items-start justify-center px-6 py-16 text-left sm:absolute sm:inset-0 sm:px-12">
           <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.3em] text-[#E8C874] sm:text-xs">RIZORA LUXURY WALL DECOR <span className="h-px w-12 bg-[#E8C874]" /></p>
           <h1 className="mt-4 font-serif text-4xl leading-tight text-white sm:text-6xl">An Artful Touch<br />to Everyday <span className="italic text-[#E8C874]">Living.</span></h1>
           <p className="mt-4 max-w-md text-sm text-white/90 sm:text-base">Discover handcrafted decor that brings timeless beauty to your space.</p>
