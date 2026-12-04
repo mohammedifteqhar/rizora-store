@@ -6,6 +6,8 @@ import { products } from "@/lib/products";
 import AddToCart from "@/components/AddToCart";
 import WishlistButton from "@/components/WishlistButton";
 
+export const dynamic = "force-dynamic";
+
 export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const product = products.find((item) => item.id === slug);
