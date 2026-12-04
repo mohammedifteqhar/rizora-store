@@ -40,30 +40,24 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm lg:flex">
-            <Link href="/shop" className="rounded-full px-4 py-2 text-sm font-semibold tracking-widest text-charcoal transition-all hover:bg-[#FBEEDC] hover:text-[#8C6D1F]">SHOP</Link>
-            <Link href="/collections" className="rounded-full px-4 py-2 text-sm font-semibold tracking-widest text-charcoal transition-all hover:bg-[#FBEEDC] hover:text-[#8C6D1F]">COLLECTIONS</Link>
-            <Link href="/artisan" className="rounded-full px-4 py-2 text-sm font-semibold tracking-widest text-charcoal transition-all hover:bg-[#FBEEDC] hover:text-[#8C6D1F]">ARTISAN</Link>
-            <Link href="/journal" className="rounded-full px-4 py-2 text-sm font-semibold tracking-widest text-charcoal transition-all hover:bg-[#FBEEDC] hover:text-[#8C6D1F]">JOURNAL</Link>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <button onClick={() => setSearchOpen(!searchOpen)} aria-label="Search" className="hidden h-11 w-11 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-90 lg:flex">
+          <div className="hidden items-center gap-2 lg:flex">
+            <button onClick={() => setSearchOpen(!searchOpen)} aria-label="Search" className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-90">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="1.5"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
             </button>
-            <Link href="/wishlist" aria-label="Wishlist" className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-90 lg:h-11 lg:w-11">
+            <Link href="/wishlist" aria-label="Wishlist" className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-90">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="1.5"><path d="M12 21s-7.5-4.9-9.7-9.2C.7 8.6 2.6 5 6 5c2 0 3.4 1.1 4.2 2.3L12 9l1.8-1.7C14.6 6.1 16 5 18 5c3.4 0 5.3 3.6 3.7 6.8C19.5 16.1 12 21 12 21z" /></svg>
             </Link>
-            <Link href="/cart" aria-label="Cart" className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-90 lg:h-11 lg:w-11">
+            <Link href="/cart" aria-label="Cart" className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-90">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="1.5"><path d="M6 7h12l1 13H5L6 7z" /><path d="M9 7a3 3 0 016 0" /></svg>
               {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#C9A227] text-[10px] font-bold text-white">{cartCount}</span>}
             </Link>
-            <Link href="/book" className="hidden rounded-full bg-gold px-5 py-2.5 text-sm font-semibold tracking-widest text-charcoal transition-all duration-200 hover:bg-[#C9A227] hover:shadow-md active:scale-95 lg:block">BOOK</Link>
-            <Link href="/login" className="hidden rounded-full border-2 border-gold bg-white px-5 py-2 text-sm font-semibold tracking-widest text-[#8C6D1F] transition-all duration-200 hover:bg-[#FBEEDC] active:scale-95 lg:block">SIGN IN</Link>
-            <button onClick={() => setMenuOpen(true)} aria-label="Menu" className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-90 lg:hidden">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-            </button>
+            <Link href="/book" className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold tracking-widest text-charcoal transition-all duration-200 hover:bg-[#C9A227] hover:shadow-md active:scale-95">BOOK</Link>
+            <Link href="/login" className="rounded-full border-2 border-gold bg-white px-5 py-2 text-sm font-semibold tracking-widest text-[#8C6D1F] transition-all duration-200 hover:bg-[#FBEEDC] active:scale-95">SIGN IN</Link>
           </div>
+
+          <button onClick={() => setMenuOpen(true)} aria-label="Menu" className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-90 lg:hidden">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
         </div>
         {searchOpen && (
           <div className="hidden border-t border-[#C9A227]/30 bg-[#FBEEDC] px-12 py-3 lg:block">
@@ -85,17 +79,14 @@ export default function Navbar() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
-
             <div className="mt-5" style={{ animation: "fadeSlide 500ms ease 120ms both" }}>
               <input type="text" placeholder="Search Rizora..." className="w-full rounded-full border border-[#C9A227]/60 bg-white px-5 py-3 text-sm outline-none focus:border-[#C9A227]" />
             </div>
-
             <div className="mt-6 flex items-center gap-3" style={{ animation: "fadeSlide 500ms ease 160ms both" }}>
               <span className="h-px flex-1 bg-[#C9A227]/50" />
               <span className="text-[10px] font-bold tracking-[0.3em] text-[#8C6D1F]">DISCOVER</span>
               <span className="h-px flex-1 bg-[#C9A227]/50" />
             </div>
-
             <nav className="mt-4 flex flex-col gap-1" style={{ animation: "fadeSlide 500ms ease 200ms both" }}>
               <button onClick={() => setShopOpen(!shopOpen)} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-base font-semibold transition-all duration-200 active:scale-[0.98] ${pathname.startsWith("/shop") ? "border-l-4 border-[#C9A227] bg-[#F3E8D3] text-[#8C6D1F]" : "text-charcoal hover:bg-[#F3E8D3]"}`}>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/60 bg-white text-lg text-[#8C6D1F]">🛍</span>
@@ -116,7 +107,6 @@ export default function Navbar() {
               {menuLink("/wishlist", "Wishlist", "♥")}
               {menuLink("/cart", "Cart", "🛒")}
             </nav>
-
             <Link href="/shop?category=Best Selling" className="mt-6 overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm" style={{ animation: "fadeSlide 500ms ease 260ms both" }}>
               <img src="/products/midnight-river-clock.jpg" alt="The Rizora Edit" className="h-32 w-full object-cover" />
               <div className="p-4">
@@ -124,7 +114,6 @@ export default function Navbar() {
                 <p className="mt-1 font-serif text-lg">Crafted with intention</p>
               </div>
             </Link>
-
             <div className="mt-auto flex flex-col gap-3 pt-6" style={{ animation: "fadeSlide 500ms ease 300ms both" }}>
               <Link href="/book" className="rounded-full bg-gold px-6 py-3 text-center text-sm font-semibold tracking-widest text-charcoal transition-all duration-200 hover:bg-[#C9A227] active:scale-[0.98]">BOOK AN EXPERIENCE</Link>
               <Link href="/login" className="rounded-full border-2 border-gold bg-white px-6 py-3 text-center text-sm font-semibold tracking-widest text-[#8C6D1F] transition-all duration-200 hover:bg-[#FBEEDC] active:scale-[0.98]">SIGN IN / LOGIN</Link>
