@@ -1,43 +1,35 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #E2D1B5;
-  --foreground: #1A1A1A;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-cream: #FBF3EA;
   --color-gold: #C9A227;
   --color-softgold: #E8C874;
-  --color-cream: #F3E8D3;
   --color-charcoal: #1A1A1A;
-  --font-sans: "Jost", sans-serif;
-  --font-serif: "Cinzel", serif;
+  --font-serif: "Cinzel", "Cormorant Garamond", serif;
+  --font-sans: "Jost", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #E2D1B5;
-    --foreground: #1A1A1A;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Jost", sans-serif;
+:root {
+  --background: #FBF3EA;
+  --foreground: #1A1A1A;
 }
 
 html,
 body {
   overflow-x: hidden;
   max-width: 100%;
-  background: #E2D1B5;
+  background: #FBF3EA;
+  color: #1A1A1A;
+  font-family: "Jost", system-ui, sans-serif;
 }
 
 img,
 video {
   max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
 }
