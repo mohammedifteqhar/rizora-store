@@ -38,23 +38,17 @@ export default function HomePage() {
         <h2 className="mt-6 text-center font-serif text-4xl">Shop by <span className="italic text-gold">Category</span></h2>
         <p className="mt-3 text-center font-serif text-base italic text-[#8C6D1F] sm:text-lg">Hand-finished pieces, crafted for every wall and every room.</p>
         <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-6">
-          <Link href="/shop?category=Canvas" className="group flex flex-col overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20">
-            <div className="flex aspect-square items-center justify-center bg-[#F3E8D3] p-2">
-              <img src="/products/sapphire-drift-resin-canvas.jpg" alt="Canvas" className="h-full w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-105" />
-            </div>
-            <span className="px-2 py-4 text-center text-xs font-bold tracking-widest sm:text-sm">CANVAS</span>
+          <Link href="/shop?category=Canvas" className="group relative block h-56 w-full overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20 sm:h-80">
+            <img src="/products/sapphire-drift-resin-canvas.jpg" alt="Canvas" className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span className="absolute bottom-0 left-0 right-0 bg-white/95 py-3 text-center text-xs font-bold tracking-widest sm:text-sm">CANVAS</span>
           </Link>
-          <Link href="/shop?category=Clocks" className="group flex flex-col overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20">
-            <div className="flex aspect-square items-center justify-center bg-[#F3E8D3] p-2">
-              <img src="/products/midnight-river-clock.jpg" alt="Clocks" className="h-full w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-105" />
-            </div>
-            <span className="px-2 py-4 text-center text-xs font-bold tracking-widest sm:text-sm">CLOCKS</span>
+          <Link href="/shop?category=Clocks" className="group relative block h-56 w-full overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20 sm:h-80">
+            <img src="/products/midnight-river-clock.jpg" alt="Clocks" className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span className="absolute bottom-0 left-0 right-0 bg-white/95 py-3 text-center text-xs font-bold tracking-widest sm:text-sm">CLOCKS</span>
           </Link>
-          <Link href="/shop?category=All" className="group flex flex-col overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20">
-            <div className="flex aspect-square items-center justify-center bg-[#F3E8D3] p-2">
-              <img src="/products/triple-rush-resin-canvas.jpg" alt="All Pieces" className="h-full w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-105" />
-            </div>
-            <span className="px-2 py-4 text-center text-xs font-bold tracking-widest sm:text-sm">ALL PIECES</span>
+          <Link href="/shop?category=All" className="group relative block h-56 w-full overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20 sm:h-80">
+            <img src="/products/triple-rush-resin-canvas.jpg" alt="All Pieces" className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span className="absolute bottom-0 left-0 right-0 bg-white/95 py-3 text-center text-xs font-bold tracking-widest sm:text-sm">ALL PIECES</span>
           </Link>
         </div>
         <div className="mt-10 flex justify-center">
