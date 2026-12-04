@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { products } from "@/lib/products";
+import { products as localProducts, Product } from "@/lib/products";
+import { supabase } from "@/lib/supabase";
 import AddToCart from "@/components/AddToCart";
 import WishlistButton from "@/components/WishlistButton";
 
@@ -14,10 +15,21 @@ function ShopContent() {
   const urlCategory = searchParams.get("category") || "All";
   const [category, setCategory] = useState(urlCategory);
   const [sort, setSort] = useState("featured");
+  const [products, setProducts] = useState<Product[]>(localProducts);
 
   useEffect(() => {
     setCategory(urlCategory);
   }, [urlCategory]);
+
+  useEffect(() => {
+    async function loadProducts() {
+      const { data, error } = await supabase.from("products").select("*").order("name");
+      if (!error && data && data.length > 0) {
+        setProducts(data as Product[]);
+      }
+    }
+    loadProducts();
+  }, []);
 
   let filtered = category === "All" ? products : category === "Best Selling" ? products.filter((p) => bestSellerIds.includes(p.id)) : products.filter((p) => p.category === category);
 
