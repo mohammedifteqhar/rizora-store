@@ -40,19 +40,19 @@ export default function HomePage() {
         <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-6">
           <Link href="/shop?category=Canvas" className="group flex flex-col overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20">
             <div className="flex aspect-square items-center justify-center bg-[#F3E8D3] p-2">
-              <img src="/products/sapphire-drift-resin-canvas.jpg" alt="Canvas" className="h-full w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-105" />
+              <img src="/products/sapphire-drift-resin-canvas.jpg" alt="Canvas" className="h-full w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-105" />
             </div>
             <span className="px-2 py-4 text-center text-xs font-bold tracking-widest sm:text-sm">CANVAS</span>
           </Link>
           <Link href="/shop?category=Clocks" className="group flex flex-col overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20">
             <div className="flex aspect-square items-center justify-center bg-[#F3E8D3] p-2">
-              <img src="/products/midnight-river-clock.jpg" alt="Clocks" className="h-full w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-105" />
+              <img src="/products/midnight-river-clock.jpg" alt="Clocks" className="h-full w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-105" />
             </div>
             <span className="px-2 py-4 text-center text-xs font-bold tracking-widest sm:text-sm">CLOCKS</span>
           </Link>
           <Link href="/shop?category=All" className="group flex flex-col overflow-hidden rounded-2xl border-2 border-[#C9A227]/60 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-lg hover:shadow-gold/20">
             <div className="flex aspect-square items-center justify-center bg-[#F3E8D3] p-2">
-              <img src="/products/triple-rush-resin-canvas.jpg" alt="All Pieces" className="h-full w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-105" />
+              <img src="/products/triple-rush-resin-canvas.jpg" alt="All Pieces" className="h-full w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-105" />
             </div>
             <span className="px-2 py-4 text-center text-xs font-bold tracking-widest sm:text-sm">ALL PIECES</span>
           </Link>
