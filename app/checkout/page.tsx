@@ -97,6 +97,19 @@ export default function CheckoutPage() {
           order_status: "placed",
         });
         if (error) console.error(error);
+        await fetch("/api/send-order-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: name.trim(),
+            phone,
+            email: email.trim(),
+            address: fullAddress,
+            items: items.map((item) => ({ id: item.product.id, name: item.product.name, price: item.product.price, qty: item.qty })),
+            total,
+            paymentId: response.razorpay_payment_id,
+          }),
+        });
         setPaymentId(response.razorpay_payment_id);
         setPaid(true);
         clearCart();
