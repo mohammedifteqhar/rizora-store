@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from "react";
 import type { Product } from "./products";
 
 type CartItem = { product: Product; qty: number };
-type CartValue = { items: CartItem[]; addToCart: (p: Product) => void; updateQty: (id: string, qty: number) => void; removeFromCart: (id: string) => void; total: number };
+type CartValue = { items: CartItem[]; addToCart: (p: Product) => void; updateQty: (id: string, qty: number) => void; removeFromCart: (id: string) => void; clearCart: () => void; total: number };
 
 const CartContext = createContext<CartValue | null>(null);
 
@@ -33,9 +33,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => prev.filter((i) => i.product.id !== id));
   }
 
+  function clearCart() {
+    setItems([]);
+  }
+
   const total = items.reduce((sum, i) => sum + i.product.price * i.qty, 0);
 
-  return <CartContext.Provider value={{ items, addToCart, updateQty, removeFromCart, total }}>{children}</CartContext.Provider>;
+  return <CartContext.Provider value={{ items, addToCart, updateQty, removeFromCart, clearCart, total }}>{children}</CartContext.Provider>;
 }
 
 export function useCart() {

@@ -10,7 +10,7 @@ declare global {
 }
 
 export default function CheckoutPage() {
-  const { cart, clearCart } = useCart();
+  const { items, total, clearCart } = useCart();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -18,8 +18,6 @@ export default function CheckoutPage() {
   const [loading, setLoading] = useState(false);
   const [paid, setPaid] = useState(false);
   const [paymentId, setPaymentId] = useState("");
-
-  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   function loadRazorpayScript() {
     return new Promise((resolve) => {
@@ -37,7 +35,7 @@ export default function CheckoutPage() {
       alert("Please fill your name, phone and address.");
       return;
     }
-    if (cart.length === 0) {
+    if (items.length === 0) {
       alert("Your cart is empty.");
       return;
     }
@@ -72,7 +70,7 @@ export default function CheckoutPage() {
           customer_phone: phone,
           customer_email: email,
           address: address,
-          items: cart.map((item) => ({ id: item.id, name: item.name, price: item.price, qty: item.qty })),
+          items: items.map((item) => ({ id: item.product.id, name: item.product.name, price: item.product.price, qty: item.qty })),
           total_amount: total,
           payment_id: response.razorpay_payment_id,
           payment_status: "paid",
@@ -112,16 +110,16 @@ export default function CheckoutPage() {
     <main className="w-full px-4 py-8 sm:px-6 lg:px-12">
       <h1 className="border-b-2 border-gold pb-4 text-center font-serif text-4xl">Checkout</h1>
       <p className="mt-3 text-center font-serif text-base italic text-[#8C6D1F]">Test Mode: use a test UPI / card, no real money will move.</p>
-      {cart.length === 0 ? (
+      {items.length === 0 ? (
         <p className="mt-10 text-center">Your cart is empty. <a href="/shop" className="font-semibold text-gold">Go to Shop</a></p>
       ) : (
         <div className="mx-auto mt-8 max-w-2xl">
           <div className="rounded-3xl border-2 border-[#C9A227]/60 bg-white p-6">
             <h2 className="font-serif text-2xl">Your Order</h2>
-            {cart.map((item) => (
-              <div key={item.id} className="mt-3 flex justify-between border-b border-gray-100 pb-3 text-sm">
-                <span>{item.name} x {item.qty}</span>
-                <span className="font-bold">Rs. {item.price * item.qty}</span>
+            {items.map((item) => (
+              <div key={item.product.id} className="mt-3 flex justify-between border-b border-gray-100 pb-3 text-sm">
+                <span>{item.product.name} x {item.qty}</span>
+                <span className="font-bold">Rs. {item.product.price * item.qty}</span>
               </div>
             ))}
             <p className="mt-4 flex justify-between text-lg font-bold"><span>Total</span><span>Rs. {total}</span></p>
