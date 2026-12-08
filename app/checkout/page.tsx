@@ -184,6 +184,7 @@ export default function CheckoutPage() {
               {loading ? "Please wait..." : `PAY Rs. ${total} WITH RAZORPAY`}
             </button>
             <p className="mt-3 text-center text-xs text-gray-500">Test Mode: no real money will move. Delivery in 0-7 days. Your email is required for order confirmation and delivery.</p>
+            <p className="mt-2 text-center text-xs text-gray-500">You can cancel free of charge before shipping, with a full refund in 3 to 5 business days. <a href="/track-order" className="font-semibold text-gold underline">Track / Cancel Order</a></p>
           </div>
         </div>
       )}

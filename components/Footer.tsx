@@ -41,6 +41,7 @@ export default function Footer() {
             <li><Link href="/book" className="transition-colors hover:text-gold">Book an Experience</Link></li>
             <li><Link href="/shop" className="transition-colors hover:text-gold">Shipping Policy</Link></li>
             <li><Link href="/shop" className="transition-colors hover:text-gold">Returns and Refunds</Link></li>
+            <li><Link href="/track-order" className="transition-colors hover:text-gold">Track / Cancel Order</Link></li>
             <li><Link href="/shop" className="transition-colors hover:text-gold">Privacy Policy</Link></li>
             <li><Link href="/shop" className="transition-colors hover:text-gold">Terms and Conditions</Link></li>
             <li><Link href="/shop" className="transition-colors hover:text-gold">Care Guide</Link></li>
