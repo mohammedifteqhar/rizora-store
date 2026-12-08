@@ -14,10 +14,15 @@ export default function CheckoutPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [address, setAddress] = useState("");
+  const [house, setHouse] = useState("");
+  const [street, setStreet] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
+  const [pincode, setPincode] = useState("");
   const [loading, setLoading] = useState(false);
   const [paid, setPaid] = useState(false);
   const [paymentId, setPaymentId] = useState("");
+  const [formError, setFormError] = useState("");
 
   function loadRazorpayScript() {
     return new Promise((resolve) => {
@@ -30,15 +35,30 @@ export default function CheckoutPage() {
     });
   }
 
+  function validateForm() {
+    if (name.trim().length < 3) return "Please enter your full name.";
+    if (!/^[6-9]\d{9}$/.test(phone)) return "Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return "Please enter a valid email address. We will send your order confirmation to this email.";
+    if (house.trim().length < 2) return "Please enter your house / flat number.";
+    if (street.trim().length < 3) return "Please enter your street and area.";
+    if (city.trim().length < 2) return "Please enter your city.";
+    if (state.trim().length < 2) return "Please enter your state.";
+    if (!/^\d{6}$/.test(pincode)) return "Please enter a valid 6-digit pincode.";
+    return "";
+  }
+
   async function handlePay() {
-    if (!name || !phone || !address) {
-      alert("Please fill your name, phone and address.");
+    const error = validateForm();
+    if (error) {
+      setFormError(error);
       return;
     }
+    setFormError("");
     if (items.length === 0) {
       alert("Your cart is empty.");
       return;
     }
+    const fullAddress = `${house.trim()}, ${street.trim()}, ${city.trim()}, ${state.trim()} - ${pincode}`;
     setLoading(true);
     const loaded = await loadRazorpayScript();
     if (!loaded) {
@@ -66,10 +86,10 @@ export default function CheckoutPage() {
       order_id: data.id,
       handler: async function (response: any) {
         const { error } = await supabase.from("orders").insert({
-          customer_name: name,
+          customer_name: name.trim(),
           customer_phone: phone,
-          customer_email: email,
-          address: address,
+          customer_email: email.trim(),
+          address: fullAddress,
           items: items.map((item) => ({ id: item.product.id, name: item.product.name, price: item.product.price, qty: item.qty })),
           total_amount: total,
           payment_id: response.razorpay_payment_id,
@@ -82,7 +102,7 @@ export default function CheckoutPage() {
         clearCart();
         setLoading(false);
       },
-      prefill: { name, email, contact: phone },
+      prefill: { name: name.trim(), email: email.trim(), contact: phone },
       theme: { color: "#C9A227" },
     };
     const rzp = new window.Razorpay(options);
@@ -100,7 +120,8 @@ export default function CheckoutPage() {
         <h1 className="font-serif text-4xl text-gold">Thank you, {name}!</h1>
         <p className="mt-4 text-lg">Your payment was successful.</p>
         <p className="mt-2 text-sm text-gray-500">Payment ID: {paymentId}</p>
-        <p className="mt-2 text-sm text-gray-500">We will deliver your order to {address} within 0-7 days.</p>
+        <p className="mt-2 text-sm text-gray-500">We have sent your order confirmation to {email}.</p>
+        <p className="mt-2 text-sm text-gray-500">We will deliver your order to {city}, {state} - {pincode} within 0-7 days.</p>
         <a href="/shop" className="mt-8 inline-block rounded-full bg-gold px-8 py-3 font-semibold text-charcoal">CONTINUE SHOPPING</a>
       </main>
     );
@@ -124,16 +145,45 @@ export default function CheckoutPage() {
             ))}
             <p className="mt-4 flex justify-between text-lg font-bold"><span>Total</span><span>Rs. {total}</span></p>
           </div>
+
           <div className="mt-6 rounded-3xl border-2 border-[#C9A227]/60 bg-white p-6">
             <h2 className="font-serif text-2xl">Delivery Details</h2>
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" className="mt-4 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
-            <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone, e.g. 9741599214" className="mt-3 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
-            <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email, optional" className="mt-3 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
-            <textarea value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Full delivery address" rows={3} className="mt-3 w-full rounded-3xl border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
+
+            <label className="mt-4 block text-sm font-semibold">Full Name *</label>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter your full name" className="mt-1 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
+
+            <label className="mt-4 block text-sm font-semibold">Mobile Number *</label>
+            <input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))} placeholder="Enter 10-digit mobile number" inputMode="numeric" maxLength={10} className="mt-1 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
+            <p className="mt-1 text-xs text-gray-500">{phone.length}/10 digits</p>
+
+            <label className="mt-4 block text-sm font-semibold">Email Address *</label>
+            <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email address" type="email" className="mt-1 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
+            <p className="mt-1 text-xs text-gray-500">Required. We will send your order confirmation to this email.</p>
+
+            <label className="mt-4 block text-sm font-semibold">Delivery Address *</label>
+            <input value={house} onChange={(e) => setHouse(e.target.value)} placeholder="House / Flat No., Building Name" className="mt-1 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
+            <input value={street} onChange={(e) => setStreet(e.target.value)} placeholder="Street, Area, Landmark" className="mt-3 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
+
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-sm font-semibold">City *</label>
+                <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" className="mt-1 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold">State *</label>
+                <input value={state} onChange={(e) => setState(e.target.value)} placeholder="State" className="mt-1 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
+              </div>
+            </div>
+
+            <label className="mt-4 block text-sm font-semibold">Pincode *</label>
+            <input value={pincode} onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Enter 6-digit pincode" inputMode="numeric" maxLength={6} className="mt-1 w-full rounded-full border-2 border-[#C9A227]/60 px-4 py-3 outline-none" />
+
+            {formError && <p className="mt-4 rounded-full bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-600">{formError}</p>}
+
             <button onClick={handlePay} disabled={loading} className="touch-gold mt-6 w-full rounded-full bg-gold py-4 font-bold tracking-widest text-charcoal hover:bg-charcoal hover:text-white active:scale-95 disabled:opacity-50">
               {loading ? "Please wait..." : `PAY Rs. ${total} WITH RAZORPAY`}
             </button>
-            <p className="mt-3 text-center text-xs text-gray-500">Test Mode: no real money will move. Delivery in 0-7 days.</p>
+            <p className="mt-3 text-center text-xs text-gray-500">Test Mode: no real money will move. Delivery in 0-7 days. Your email is required for order confirmation and delivery.</p>
           </div>
         </div>
       )}
