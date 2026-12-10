@@ -6,7 +6,7 @@ import { CartProvider } from "@/lib/cart-context";
 import { WishlistProvider } from "@/lib/wishlist-context";
 
 export const metadata: Metadata = {
-  title: "Rizora - Wall and Home Decor",
+  title: "Rizoraa - Wall and Home Decor",
   description: "Hand-finished resin canvas and wall clocks that bring timeless beauty to your space.",
 };
 
