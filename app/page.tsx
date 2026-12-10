@@ -4,6 +4,19 @@ import { useEffect, useRef } from "react";
 import { products } from "@/lib/products";
 import AddToCart from "@/components/AddToCart";
 
+const reviews = [
+  { name: "Ayesha Khan", product: "Midnight River Clock", stars: "★★★★★", text: "Bahut premium lagta hai, ghar me lagate hi look change ho gaya." },
+  { name: "Rohit Sharma", product: "Triple Rush Canvas", stars: "★★★★★", text: "Quality ekdum solid hai, photo se bhi accha laga real me." },
+  { name: "Ananya Iyer", product: "Sapphire Drift Canvas", stars: "★★★★☆", text: "Colours are very soft and elegant, looks perfect in my living room." },
+  { name: "Mohammed Farhan", product: "Grand Prix Clock", stars: "★★★★★", text: "Delivery was on time and packing was very safe, no damage at all." },
+  { name: "Priya Nair", product: "Antique Gold Canvas", stars: "★★★★☆", text: "Simple and classy design, guests ne bhi bahut tareef ki." },
+  { name: "David D'Souza", product: "Heritage Timber Clock", stars: "★★★★★", text: "Very neat finish, wood look is really premium." },
+  { name: "Fatima Sheikh", product: "Crimson Trail Canvas", stars: "★★★★★", text: "Itna sundar piece hai, bedroom ki wall ab bilkul khaali nahi lagti." },
+  { name: "Arjun Mehta", product: "Sapphire Cascade Canvas", stars: "★★★★☆", text: "Good quality for this price, will order one more for my parents." },
+  { name: "Maria Thomas", product: "Midnight River Clock", stars: "★★★★★", text: "Loved it, the resin work looks handmade and very rich." },
+  { name: "Imran Pasha", product: "Scarlet Storm Canvas", stars: "★★★★☆", text: "Bahut accha experience raha, WhatsApp par reply bhi jaldi mila." },
+];
+
 export default function HomePage() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -16,12 +29,22 @@ export default function HomePage() {
 
   return (
     <main className="w-full overflow-x-hidden bg-cream text-charcoal">
+      <style>{`
+        @keyframes rizoraa-marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .rizoraa-marquee-track {
+          animation: rizoraa-marquee 40s linear infinite;
+        }
+      `}</style>
+
       <section className="relative overflow-hidden border-b-4 border-[#C9A227] bg-black sm:min-h-[70vh]">
         <video ref={videoRef} autoPlay muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover">
           <source src="/hero.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
-        <div className="absolute right-4 top-4 z-20 flex flex-col gap-3 lg:hidden">
+        <div className="absolute right-4 top-4 z-20 flex flex-col gap-3">
           <Link href="/shop" aria-label="Search" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#C9A227] bg-white/95 shadow-lg transition-all duration-200 active:scale-90">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C6D1F" strokeWidth="1.5"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
           </Link>
@@ -33,10 +56,25 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="relative flex flex-col items-start justify-center px-6 py-16 text-left sm:absolute sm:inset-0 sm:px-12">
-          <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.3em] text-[#E8C874] sm:text-xs">RIZORA LUXURY WALL DECOR <span className="h-px w-12 bg-[#E8C874]" /></p>
+          <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.3em] text-[#E8C874] sm:text-xs">RIZORAA LUXURY WALL DECOR <span className="h-px w-12 bg-[#E8C874]" /></p>
           <h1 className="mt-4 font-serif text-4xl leading-tight text-white sm:text-6xl">An Artful Touch<br />to Everyday <span className="italic text-[#E8C874]">Living.</span></h1>
           <p className="mt-4 max-w-md text-sm text-white/90 sm:text-base">Discover handcrafted decor that brings timeless beauty to your space.</p>
           <Link href="/shop" className="mt-6 rounded-full bg-gold px-8 py-3 text-sm font-semibold tracking-widest text-charcoal transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#C9A227] hover:shadow-lg hover:shadow-gold/40">EXPLORE COLLECTION →</Link>
+        </div>
+      </section>
+
+      <section aria-label="Updates" className="overflow-hidden border-b border-[#C9A227] bg-[#C9A227] py-3">
+        <div className="rizoraa-marquee-track flex w-max items-center gap-8 whitespace-nowrap text-sm font-semibold tracking-wide text-[#1A1A1A]">
+          {[0, 1].map((n) => (
+            <span key={n} className="flex items-center gap-8">
+              <span>Follow us on Instagram @rizora_decor.boutique for new designs</span>
+              <span>✦</span>
+              <span>Hand-finished pieces, made for your home</span>
+              <span>✦</span>
+              <span>New collection now live on rizoraa.com</span>
+              <span>✦</span>
+            </span>
+          ))}
         </div>
       </section>
 
@@ -68,19 +106,34 @@ export default function HomePage() {
       </section>
 
       <section className="w-full px-4 py-12 sm:px-6 lg:px-12">
-        <h2 className="text-center font-serif text-4xl">Why <span className="text-gold">Rizora</span></h2>
+        <h2 className="text-center font-serif text-4xl">What Our <span className="italic text-gold">Customers Say</span></h2>
+        <p className="mt-3 text-center font-serif text-base italic text-[#8C6D1F] sm:text-lg">Handpicked pieces, happy homes.</p>
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {reviews.map((r) => (
+            <div key={r.name} className="rounded-3xl border border-[#E6DFD5] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg hover:shadow-gold/20">
+              <p className="text-lg tracking-widest text-[#C9A227]">{r.stars}</p>
+              <p className="mt-3 text-sm leading-relaxed text-gray-700">&quot;{r.text}&quot;</p>
+              <p className="mt-4 font-serif text-base font-semibold">{r.name}</p>
+              <p className="text-xs tracking-widest text-[#8C6D1F]">{r.product}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="w-full px-4 py-12 sm:px-6 lg:px-12">
+        <h2 className="text-center font-serif text-4xl">Why <span className="text-gold">Rizoraa</span></h2>
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg hover:shadow-gold/20">
             <h3 className="font-serif text-xl">Hand-finished</h3>
             <p className="mt-2 text-sm text-gray-600">Every piece is finished by hand, checked before packing.</p>
           </div>
           <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg hover:shadow-gold/20">
-            <h3 className="font-serif text-xl">Free delivery over Rs. 999</h3>
-            <p className="mt-2 text-sm text-gray-600">Free delivery in Bengaluru on orders over Rs. 999.</p>
+            <h3 className="font-serif text-xl">Made for your home</h3>
+            <p className="mt-2 text-sm text-gray-600">Every piece is made to sit beautifully in Indian homes, from living room to bedroom.</p>
           </div>
           <div className="rounded-3xl border border-[#E6DFD5] bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg hover:shadow-gold/20">
-            <h3 className="font-serif text-xl">Free consultation</h3>
-            <p className="mt-2 text-sm text-gray-600">Book a free consultation and we will help you choose the right piece for your wall.</p>
+            <h3 className="font-serif text-xl">Crafted with intention</h3>
+            <p className="mt-2 text-sm text-gray-600">Simple, elegant designs that add warmth without shouting.</p>
           </div>
         </div>
       </section>
